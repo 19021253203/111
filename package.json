@@ -1,0 +1,15 @@
+{
+  "name": "shaozhu-yunjishou",
+  "version": "1.0.0",
+  "description": "少主云寄售 - 虚拟物品寄售交易平台",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "bcryptjs": "^2.4.3"
+  }
+}

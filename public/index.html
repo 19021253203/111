@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>少主云寄售</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+    <!-- ========== 首页 ========== -->
+    <div class="page" id="page-home">
+        <!-- 顶部浏览器栏（模拟） -->
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-btn">搜索</span>
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+
+        <div class="page-body">
+            <!-- Logo + 标题区 -->
+            <div class="home-header">
+                <div class="home-logo">
+                    <div class="logo-box">🚀</div>
+                </div>
+                <div class="home-title-row">
+                    <div class="home-title-left">
+                        <h1 class="home-title">少主云寄售</h1>
+                        <p class="home-subtitle">致力于商家携手同行</p>
+                    </div>
+                    <div class="home-login-btn" onclick="onHomeLoginClick()">
+                        <span>👤</span> <span id="home-login-text">登录/注册</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 两大功能卡片 -->
+            <div class="big-cards">
+                <div class="big-card card-blue" onclick="goPage('order-query')">
+                    <div class="bc-title">查询订单</div>
+                    <div class="bc-desc">如有问题,请联系平台客服</div>
+                    <div class="bc-bottom">
+                        <span class="bc-tag">迅速响应</span>
+                        <span class="bc-icon">🔍</span>
+                    </div>
+                </div>
+                <div class="big-card card-orange" onclick="goPage('shop-open')">
+                    <div class="bc-title">我要开店</div>
+                    <div class="bc-desc">1分钟快速开通专属小店</div>
+                    <div class="bc-bottom">
+                        <span class="bc-tag"></span>
+                        <span class="bc-icon">🏪</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 四图标导航 -->
+            <div class="quick-nav">
+                <div class="qn-item" onclick="goPage('buyer-help')">
+                    <div class="qn-icon qn-blue">👍</div>
+                    <span>买家帮助</span>
+                </div>
+                <div class="qn-item" onclick="goPage('contact')">
+                    <div class="qn-icon qn-pink">❤️</div>
+                    <span>联系客服</span>
+                </div>
+                <div class="qn-item" onclick="goPage('about')">
+                    <div class="qn-icon qn-orange">⭐</div>
+                    <span>关于我们</span>
+                </div>
+                <div class="qn-item" onclick="goPage('feedback')">
+                    <div class="qn-icon qn-yellow">🖌️</div>
+                    <span>意见与建议</span>
+                </div>
+            </div>
+
+            <!-- 平台资讯 -->
+            <div class="news-section">
+                <h2 class="section-title">平台资讯</h2>
+                <p class="section-subtitle">为你排忧解难,全天候等候您</p>
+
+                <div class="news-tabs">
+                    <div class="news-tab active" data-tab="notice" onclick="switchNewsTab('notice')">平台公告</div>
+                    <div class="news-tab" data-tab="news" onclick="switchNewsTab('news')">新闻动态</div>
+                    <div class="news-tab" data-tab="settle" onclick="switchNewsTab('settle')">结算公告</div>
+                    <div class="news-tab" data-tab="faq" onclick="goPage('faq')">常见问题</div>
+                </div>
+
+                <div class="news-list" id="news-list">
+                    <!-- JS 动态渲染 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 订单查询页 ========== -->
+    <div class="page" id="page-order-query" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">订单查询 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="sub-header">
+            <span class="back-arrow" onclick="goPage('home')">‹</span>
+            <span class="sub-header-title">订单查询</span>
+        </div>
+        <div class="page-body">
+            <h2 class="oq-title">轻松查询订单，即刻享受自动交易</h2>
+            <p class="oq-subtitle">在此输入您的预留联系方式/订单号，如遗忘请联系平台客服找回</p>
+
+            <div class="oq-search">
+                <input type="text" id="order-search-input" placeholder="请输入预留联系方式/订单号">
+                <button onclick="queryOrder()">🔍 查询订单</button>
+            </div>
+
+            <div id="order-result" style="display:none;"></div>
+
+            <p class="disclaimer">🔔 免责声明：卖家次日可在本平台申请提现，因此如果您对订单存在疑惑，请在24小时内向平台客服反馈，逾期请自行与卖家协商解决。</p>
+
+            <div class="tips-box">
+                <div class="tips-title">⚠️ 温馨提示</div>
+                <ol class="tips-list">
+                    <li>承诺充值返现</li>
+                    <li>虚假卡密、过期卡密</li>
+                    <li>卡密无意义，仅为提示作用</li>
+                    <li>卡密或软件有问题，卖家不售后</li>
+                    <li>购买的商品为实物，需要快递发货</li>
+                    <li>通过扫描他人给予的二维码进行支付的</li>
+                    <li>卡密内容为"联系XX取卡/发货/服务"、"付款成功，等待充值"</li>
+                    <li>以各种理由推脱到第二天</li>
+                </ol>
+                <p class="tips-warn">遇到以上或售后问题，请及时联系平台</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 登录页 ========== -->
+    <div class="page" id="page-login" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="page-body login-body">
+            <div class="login-logo">
+                <div class="logo-box logo-big">🚀</div>
+            </div>
+            <div class="login-welcome">
+                <h2>欢迎使用少主云寄售</h2>
+                <button class="merchant-btn" onclick="goPage('shop-open')">商家登录</button>
+            </div>
+
+            <div class="login-tabs">
+                <div class="login-tab active" id="tab-login" onclick="switchLoginTab('login')">账号登录</div>
+                <div class="login-tab" id="tab-register" onclick="switchLoginTab('register')">注册账号</div>
+            </div>
+
+            <!-- 登录表单 -->
+            <div class="login-form" id="form-login">
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="login-username" placeholder="请输入用户名">
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="login-password" placeholder="请输入密码">
+                </div>
+                <button class="btn-primary" onclick="doLogin()">立即登录</button>
+                <div class="login-extra">
+                    <span class="wechat-icon">💬</span>
+                    <div class="login-links">
+                        <a href="javascript:void(0)" onclick="alert('请联系平台客服重置密码')">忘记密码</a>
+                        <a href="javascript:void(0)" onclick="switchLoginTab('register')">注册商家</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 注册表单 -->
+            <div class="login-form" id="form-register" style="display:none;">
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="reg-username" placeholder="请设置用户名">
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="reg-password" placeholder="请设置密码">
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="reg-password2" placeholder="请确认密码">
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">📱</span>
+                    <input type="text" id="reg-contact" placeholder="请输入联系方式（QQ/微信/手机）">
+                </div>
+                <button class="btn-primary" onclick="doRegister()">立即注册</button>
+                <div class="login-extra">
+                    <span></span>
+                    <div class="login-links">
+                        <a href="javascript:void(0)" onclick="switchLoginTab('login')">已有账号？去登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 关于我们页 ========== -->
+    <div class="page" id="page-about" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">关于我们 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="blue-header">
+            <span class="back-arrow white" onclick="goPage('home')">‹</span>
+            <h2>关于我们</h2>
+            <p>致力于打造最便捷、最灵活、最稳定、最好看的寄售平台</p>
+            <p class="bh-tag">少主云寄售-专注虚拟物品安全交易</p>
+        </div>
+        <div class="page-body">
+            <div class="about-content">
+                <div class="quote-icon">❝</div>
+                <p>我们专注虚拟电商，为创业者赋能，我们致力于为商家提供营销、支付、分销和服务一站式私域虚拟电商解决方案。</p>
+                <p>我们的网站设计简洁、直观，使您可以轻松浏览和购买您感兴趣的商品。我们不断优化网站功能和用户界面，以提供无缝的购物体验。</p>
+                <p>为了保障您的权益，本平台提供安全可靠的支付系统。我们的客户服务团队随时为您解答疑问、提供支持，并处理售后事务，确保您享受愉快的购物过程。</p>
+                <p>注重社会责任和可持续发展。我们致力于寻找环保和社会友好的产品，并积极参与慈善活动，回馈社会。</p>
+                <p>感谢您选择本平台作为您的电商平台。我们将竭诚为您提供优质的产品、愉快的购物体验和卓越的服务。如有任何问题或建议，请随时联系我们的客户服务团队。祝您购物愉快！</p>
+            </div>
+            <h3 class="section-title" style="margin-top:20px;">产品理念</h3>
+            <p class="about-philosophy">安全、便捷、诚信、共赢</p>
+        </div>
+    </div>
+
+    <!-- ========== 联系客服页 ========== -->
+    <div class="page" id="page-contact" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">联系我们 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="blue-header">
+            <span class="back-arrow white" onclick="goPage('home')">‹</span>
+            <h2>欢迎联系平台客服</h2>
+            <p>工作时间：早上8点-晚上10点</p>
+            <p class="bh-tag">少主云寄售-专注虚拟物品安全交易</p>
+            <div class="cube-decor">📦</div>
+        </div>
+        <div class="page-body">
+            <div class="contact-list">
+                <!-- 联系方式留空，后续自行添加 -->
+                <div class="contact-item" onclick="alert('客服QQ暂未设置，请在代码中配置')">
+                    <span class="contact-icon c-qq">🐧</span>
+                    <div class="contact-info">
+                        <div class="ci-title">客服QQ</div>
+                        <div class="ci-desc">平台客服</div>
+                        <div class="ci-link">待设置</div>
+                    </div>
+                    <span class="contact-arrow">›</span>
+                </div>
+                <div class="contact-item" onclick="alert('平台热线暂未设置，请在代码中配置')">
+                    <span class="contact-icon c-tel">☎️</span>
+                    <div class="contact-info">
+                        <div class="ci-title">平台热线</div>
+                        <div class="ci-desc">平台热线</div>
+                        <div class="ci-link">待设置</div>
+                    </div>
+                    <span class="contact-arrow">›</span>
+                </div>
+                <div class="contact-item" onclick="alert('客服微信暂未设置，请在代码中配置')">
+                    <span class="contact-icon c-wx">💚</span>
+                    <div class="contact-info">
+                        <div class="ci-title">客服微信</div>
+                        <div class="ci-desc">微信号</div>
+                        <div class="ci-link">待设置</div>
+                    </div>
+                    <span class="contact-arrow">›</span>
+                </div>
+                <div class="contact-item" onclick="alert('企业微信暂未设置，请在代码中配置')">
+                    <span class="contact-icon c-wx">💚</span>
+                    <div class="contact-info">
+                        <div class="ci-title">企业微信</div>
+                        <div class="ci-desc">点击联系</div>
+                        <div class="ci-link">待设置</div>
+                    </div>
+                    <span class="contact-arrow">›</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 常见问题页 ========== -->
+    <div class="page" id="page-faq" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">常见问题 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="sub-header">
+            <span class="back-link" onclick="goPage('home')">‹ 返回</span>
+            <span class="sub-header-title">常见问题</span>
+        </div>
+        <div class="page-body">
+            <div class="faq-list">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-left">
+                        <div class="faq-icon">📢</div>
+                    </div>
+                    <div class="faq-main">
+                        <div class="faq-q">用户下单使用疑问</div>
+                        <div class="faq-date">2023 05-13</div>
+                        <div class="faq-a">在首页点击"查询订单"，输入您下单时预留的联系方式或订单号即可查询。如有问题请联系平台客服。</div>
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-left">
+                        <div class="faq-icon">📢</div>
+                    </div>
+                    <div class="faq-main">
+                        <div class="faq-q">平台安全吗</div>
+                        <div class="faq-date">2023 05-13</div>
+                        <div class="faq-a">本平台提供安全可靠的支付系统，所有交易均由平台担保，保障买卖双方资金安全。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 买家帮助页 ========== -->
+    <div class="page" id="page-buyer-help" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">买家帮助 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="sub-header">
+            <span class="back-arrow" onclick="goPage('home')">‹</span>
+            <span class="sub-header-title">买家帮助</span>
+        </div>
+        <div class="page-body">
+            <div class="help-section">
+                <h3>📖 购买流程</h3>
+                <ol>
+                    <li>在商家店铺选择需要的商品</li>
+                    <li>填写联系方式并完成支付</li>
+                    <li>在"查询订单"页面查看订单状态</li>
+                    <li>收到卡密/商品后确认收货</li>
+                </ol>
+            </div>
+            <div class="help-section">
+                <h3>🔍 查询订单</h3>
+                <p>在首页点击"查询订单"，输入预留联系方式或订单号即可查询。</p>
+            </div>
+            <div class="help-section">
+                <h3>🛡️ 安全保障</h3>
+                <p>所有交易由平台担保，如遇问题请在24小时内联系客服。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 意见与建议页 ========== -->
+    <div class="page" id="page-feedback" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">意见与建议 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="sub-header">
+            <span class="back-arrow" onclick="goPage('home')">‹</span>
+            <span class="sub-header-title">意见与建议</span>
+        </div>
+        <div class="page-body">
+            <div class="feedback-form">
+                <p class="fb-desc">您的建议是我们进步的动力，请留下您的宝贵意见：</p>
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="fb-name" placeholder="您的称呼（选填）">
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">📱</span>
+                    <input type="text" id="fb-contact" placeholder="联系方式（选填）">
+                </div>
+                <textarea id="fb-content" placeholder="请输入您的意见或建议..." rows="5"></textarea>
+                <button class="btn-primary" onclick="submitFeedback()">提交反馈</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 我要开店页 ========== -->
+    <div class="page" id="page-shop-open" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">🛡️</span>
+                <span class="url-text">我要开店 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon">🔄</span>
+                <span class="ba-icon">💼</span>
+            </div>
+        </div>
+        <div class="sub-header">
+            <span class="back-arrow" onclick="goPage('home')">‹</span>
+            <span class="sub-header-title">我要开店</span>
+        </div>
+        <div class="page-body">
+            <div class="shop-intro">
+                <h2>🏪 1分钟快速开通专属小店</h2>
+                <p>开通后您可以：</p>
+                <ul>
+                    <li>✅ 发布虚拟商品自动发卡</li>
+                    <li>✅ 查看订单与收益统计</li>
+                    <li>✅ 平台担保交易保障</li>
+                    <li>✅ 专属店铺链接分享</li>
+                </ul>
+            </div>
+            <div class="feedback-form">
+                <div class="input-group">
+                    <span class="input-icon">🏷️</span>
+                    <input type="text" id="shop-name" placeholder="请输入店铺名称">
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="shop-owner" placeholder="请输入店主用户名">
+                </div>
+                <div class="input-group">
+                    <span class="input-icon">📱</span>
+                    <input type="text" id="shop-contact" placeholder="请输入联系方式">
+                </div>
+                <button class="btn-primary" onclick="applyShop()">申请开店</button>
+                <p class="form-tip">提交后请联系平台客服审核开通</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 总控后台 ========== -->
+    <div class="page" id="page-admin" style="display:none;">
+        <div class="browser-bar">
+            <div class="browser-url">
+                <span class="url-icon">👑</span>
+                <span class="url-text">总控后台 - 少主云寄售</span>
+            </div>
+            <div class="browser-actions">
+                <span class="ba-icon" onclick="logout()" style="font-size:14px;">退出</span>
+            </div>
+        </div>
+        <div class="admin-header">
+            <span class="back-arrow white" onclick="goPage('home')">‹</span>
+            <h2>👑 总控管理后台</h2>
+        </div>
+        <div class="page-body">
+            <!-- 数据统计 -->
+            <div class="admin-stats" id="admin-stats"></div>
+
+            <!-- 后台Tab -->
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-atab="users" onclick="switchAdminTab('users')">用户</div>
+                <div class="admin-tab" data-atab="orders" onclick="switchAdminTab('orders')">订单</div>
+                <div class="admin-tab" data-atab="shops" onclick="switchAdminTab('shops')">开店申请</div>
+                <div class="admin-tab" data-atab="feedbacks" onclick="switchAdminTab('feedbacks')">反馈</div>
+            </div>
+
+            <!-- 用户管理 -->
+            <div class="admin-tab-content" id="admin-tab-users">
+                <h3 class="admin-section-title">注册用户管理</h3>
+                <div id="admin-users"></div>
+            </div>
+
+            <!-- 订单管理 -->
+            <div class="admin-tab-content" id="admin-tab-orders" style="display:none;">
+                <h3 class="admin-section-title">订单管理</h3>
+                <div id="admin-orders"></div>
+            </div>
+
+            <!-- 开店申请 -->
+            <div class="admin-tab-content" id="admin-tab-shops" style="display:none;">
+                <h3 class="admin-section-title">开店申请审核</h3>
+                <div id="admin-shops"></div>
+            </div>
+
+            <!-- 意见反馈 -->
+            <div class="admin-tab-content" id="admin-tab-feedbacks" style="display:none;">
+                <h3 class="admin-section-title">用户反馈</h3>
+                <div id="admin-feedbacks"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 平台公告弹窗 ========== -->
+    <div class="modal-overlay" id="modal-notice">
+        <div class="modal-box">
+            <h3 class="modal-title">平台公告</h3>
+            <div class="modal-body">
+                <p>尊敬的各位平台用户：</p>
+                <p>还请各位商户加入一下我们的通知频道和交流群以免失联。</p>
+                <p>通知频道:<span id="notice-channel">待设置</span></p>
+            </div>
+            <div class="modal-btns">
+                <button class="modal-btn btn-pink" onclick="alert('链接待设置')">下载商户后台APP</button>
+                <button class="modal-btn btn-blue" onclick="alert('链接待设置')">领取1元虚拟主机服务器</button>
+                <button class="modal-btn btn-green" onclick="goPage('contact')">联系站长</button>
+                <button class="modal-btn btn-blue" onclick="goPage('contact')">联系商户服务客服</button>
+                <button class="modal-btn btn-orange" onclick="alert('群链接待设置')">商户交流群</button>
+                <button class="modal-btn btn-purple" onclick="alert('QQ频道待设置')">QQ通知频道</button>
+                <button class="modal-btn btn-gray" onclick="alert('QQ群待设置')">商户通知QQ群</button>
+            </div>
+            <button class="modal-close-btn" onclick="closeNotice()">我知道了</button>
+        </div>
+    </div>
+
+    <!-- ========== Toast 提示 ========== -->
+    <div id="toast" class="toast"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
